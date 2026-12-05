@@ -22,4 +22,17 @@
     {{- $html = replace $html . (printf `<meta property="og:description" content="%s">` $description) -}}
   {{- end -}}
 {{- end -}}
+{{- $lastmod := $page.Lastmod -}}
+{{- $lastmodISO := $lastmod.UTC.Format "2006-01-02T15:04:05.000Z" -}}
+{{- $lastmodLocal := time.In "Asia/Shanghai" $lastmod -}}
+{{- $lastmodDisplay := $lastmodLocal.Format "2006-01-02 15:04:05" -}}
+{{- range findRE `<meta property="article:modified_time" content="[^"]*">` $html 1 -}}
+  {{- $html = replace $html . (printf `<meta property="article:modified_time" content="%s">` $lastmodISO) -}}
+{{- end -}}
+{{- range findRE `<time class="post-meta-date-updated"[^>]*>[^<]*</time>` $html 1 -}}
+  {{- $html = replace $html . (printf `<time class="post-meta-date-updated" datetime="%s" title="更新于 %s">%s</time>` $lastmodISO $lastmodDisplay ($lastmodLocal.Format "2006-01-02")) -}}
+{{- end -}}
+{{- range findRE `(?m)^  postUpdate: '[^']*'` $html 1 -}}
+  {{- $html = replace $html . (printf "  postUpdate: '%s'" $lastmodDisplay) -}}
+{{- end -}}
 {{- return $html -}}
