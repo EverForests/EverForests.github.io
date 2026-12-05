@@ -1,0 +1,12 @@
+{{- $anchor := .Anchor -}}
+{{- with .Page.Params.legacyshell -}}
+  {{- with index hugo.Data.legacy . -}}
+    {{- if lt $.Ordinal (len .headings) -}}
+      {{- $heading := index .headings $.Ordinal -}}
+      {{- if and (eq $heading.text $.PlainText) (eq (int $heading.level) $.Level) -}}
+        {{- $anchor = $heading.id -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<h{{ .Level }} id="{{ $anchor }}"><a href="#{{ $anchor }}" class="headerlink" title="{{ .PlainText }}"></a>{{ .Text }}</h{{ .Level }}>

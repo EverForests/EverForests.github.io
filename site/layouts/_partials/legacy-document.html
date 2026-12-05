@@ -1,0 +1,28 @@
+{{- $page := .page -}}
+{{- $shell := printf "legacy/%s" .shell -}}
+{{- $canonical := .url -}}
+{{- $result := "" -}}
+{{- with resources.Get $shell -}}
+  {{- $html := string .Content -}}
+  {{- $html = replace $html "<!--PREVIEW-GENERATOR-->" (string hugo.Generator) -}}
+  {{- $html = replace $html "__PREVIEW_PAGE_URL__" ($canonical | htmlEscape) -}}
+  {{- $html = replace $html "http://example.com" (strings.TrimSuffix "/" site.BaseURL) -}}
+  {{- $html = partial "legacy-site-brand.html" $html -}}
+  {{- $html = partial "legacy-sidebar.html" (dict "page" $page "html" $html) -}}
+  {{- if and (eq $page.Section "posts") $page.Params.legacyshell -}}
+    {{- $html = partial "legacy-post-chrome.html" (dict "page" $page "html" $html) -}}
+    {{- range findRE `<span class="post-meta-categories"><span class="post-meta-separator">\|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i>.*?</span>` $html 1 -}}
+      {{- $html = replace $html . (partial "post-category-links.html" $page) -}}
+    {{- end -}}
+    {{- range findRE `<div class="post-meta__tag-list">.*?</div>` $html 1 -}}
+      {{- $html = replace $html . (partial "post-tags.html" $page) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if isset $ "content" -}}
+    {{- $html = replace $html "<!--PREVIEW-CONTENT-->" (string $.content) -}}
+  {{- end -}}
+  {{- $result = $html -}}
+{{- else -}}
+  {{- errorf "Missing Butterfly shell %q for %s" $shell $canonical -}}
+{{- end -}}
+{{- return ($result | safeHTML) -}}

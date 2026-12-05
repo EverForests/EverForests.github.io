@@ -1,0 +1,9 @@
+{{- if and (eq .Section "posts") (not .Params.legacyshell) -}}
+  {{- partial "render-post.html" . -}}
+{{- else if in (slice "link" "about") (.Params.legacytype | default "") -}}
+  {{- partial "render-editable-page.html" . -}}
+{{- else if in (slice "categories" "tags") (.Params.legacytype | default "") -}}
+  {{- partial "taxonomy-landing.html" . -}}
+{{- else -}}
+  {{- partial "render-legacy.html" . -}}
+{{- end -}}

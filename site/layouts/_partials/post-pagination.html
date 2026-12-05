@@ -1,0 +1,12 @@
+{{- $previous := .PrevInSection -}}
+{{- $next := .NextInSection -}}
+{{- if or $previous $next -}}
+<nav class="pagination-post" id="pagination">
+  {{- if $previous -}}
+    {{- partial "post-neighbor.html" (dict "post" $previous "side" "prev" "align" "left" "label" "上一篇") -}}
+  {{- end -}}
+  {{- if $next -}}
+    {{- partial "post-neighbor.html" (dict "post" $next "side" "next" "align" "right" "label" "下一篇") -}}
+  {{- end -}}
+</nav>
+{{- end -}}

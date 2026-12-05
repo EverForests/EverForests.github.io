@@ -1,0 +1,20 @@
+{{- $html := string (partial "legacy-document.html" (dict "page" . "shell" "new-post.html" "url" .Permalink)) -}}
+{{- $html = replace $html "__POST_TITLE__" (.Title | htmlEscape) -}}
+{{- $html = replace $html "__POST_JSON_TITLE__" (.Title | jsonify) -}}
+{{- $html = replace $html "__POST_DESCRIPTION__" ((.Description | default (.Plain | truncate 150)) | htmlEscape) -}}
+{{- $html = replace $html "__POST_PUBLISHED_DATE__" (.Date.Format "2006-01-02T15:04:05Z07:00") -}}
+{{- $html = replace $html "__POST_UPDATED_DATE__" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") -}}
+{{- $html = replace $html "__POST_UPDATED_LOCAL__" (.Lastmod.Format "2006-01-02 15:04:05") -}}
+{{- $html = replace $html "<!--POST-HEADER-->" (partial "post-header.html" .) -}}
+{{- $html = replace $html "<!--POST-TAGS-->" (partial "post-tags.html" .) -}}
+{{- $html = replace $html "<!--POST-PAGINATION-->" (partial "post-pagination.html" .) -}}
+{{- $toc := partial "post-toc.html" . -}}
+{{- $html = replace $html "<!--POST-TOC-->" $toc -}}
+{{- if $toc -}}
+  {{- $html = replace $html "isToc: false," "isToc: true," -}}
+  {{- $html = replace $html "<!--POST-TOC-BUTTON-->" `<button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button>` -}}
+{{- else -}}
+  {{- $html = replace $html "<!--POST-TOC-BUTTON-->" "" -}}
+{{- end -}}
+{{- $html = replace $html "<!--PREVIEW-CONTENT-->" .Content -}}
+{{- $html | safeHTML -}}

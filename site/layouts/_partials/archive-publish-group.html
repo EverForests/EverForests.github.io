@@ -1,0 +1,14 @@
+{{- $group := . -}}
+{{- $pageSize := 10 -}}
+{{- $postCount := len $group.posts -}}
+{{- $pageCount := div (add $postCount (sub $pageSize 1)) $pageSize | default 1 -}}
+{{- range $number := seq $pageCount -}}
+  {{- $route := partial "archive-route.html" (dict "base" $group.route "number" $number) -}}
+  {{- $offset := mul (sub $number 1) $pageSize -}}
+  {{- $visiblePosts := first $pageSize (after $offset $group.posts) -}}
+  {{- $body := partial "archive-list.html" (dict "posts" $visiblePosts "postCount" $postCount "pageCount" $pageCount "number" $number "route" $group.route) -}}
+  {{- $html := replace $group.shell "__ARCHIVE_TITLE__" (string $group.title | htmlEscape) -}}
+  {{- $html = replace $html "__ARCHIVE_CANONICAL__" ($route | absURL | htmlEscape) -}}
+  {{- $html = replace $html "<!--ARCHIVE-LIST-->" (string $body) -}}
+  {{- (resources.FromString (printf "%sindex.html" $route) $html).Publish -}}
+{{- end -}}

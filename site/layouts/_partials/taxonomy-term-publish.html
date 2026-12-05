@@ -1,0 +1,23 @@
+{{- $term := .term -}}
+{{- $kind := .kind -}}
+{{- $pageSize := 10 -}}
+{{- $postCount := len $term.posts -}}
+{{- $pageCount := div (add $postCount (sub $pageSize 1)) $pageSize | default 1 -}}
+{{- $title := printf "%s: %s" $kind.label $term.name -}}
+{{- $listTitle := printf "%s - %s" $kind.label $term.name -}}
+{{- range $number := seq $pageCount -}}
+  {{- $route := partial "archive-route.html" (dict "base" $term.route "number" $number) -}}
+  {{- $url := partial "archive-route.html" (dict "base" $term.url "number" $number) -}}
+  {{- $offset := mul (sub $number 1) $pageSize -}}
+  {{- $visiblePosts := first $pageSize (after $offset $term.posts) -}}
+  {{- $list := partial "archive-list.html" (dict
+    "containerID" $kind.containerID "listTitle" $listTitle "posts" $visiblePosts "postCount" $postCount
+    "pageCount" $pageCount "number" $number "route" $term.url)
+  -}}
+  {{- $html := partial "legacy-document.html" (dict "page" $.page "shell" $kind.shell "url" ($url | absURL)) | string -}}
+  {{- $html = replace $html "__TERM_HTML_TITLE__" ($title | htmlEscape) -}}
+  {{- $html = replace $html "__TERM_JSON_TITLE__" ($title | jsonify) -}}
+  {{- $html = replace $html "__TERM_NAME__" ($term.name | htmlEscape) -}}
+  {{- $html = replace $html "<!--PREVIEW-CONTENT-->" (string $list) -}}
+  {{- (resources.FromString (printf "%sindex.html" $route) $html).Publish -}}
+{{- end -}}

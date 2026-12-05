@@ -1,0 +1,17 @@
+<div class="gallery-group-main">
+  {{- range .Page.Params.gallerygroups }}
+    {{- $src := .image }}
+    {{- $local := printf "/preview-media/gallery/%s" (path.Base $src) }}
+    {{- if fileExists (printf "static%s" $local) }}
+      {{- $src = $local }}
+    {{- end }}
+    <figure class="gallery-group">
+      <img class="gallery-group-img no-lightbox" src="{{ $src }}" alt="Group Image Gallery" loading="lazy">
+      <figcaption>
+        <div class="gallery-group-name">{{ .title }}</div>
+        <p>{{ .description }}</p>
+        <a href="{{ .url }}" aria-label="{{ .title }}"></a>
+      </figcaption>
+    </figure>
+  {{- end }}
+</div>

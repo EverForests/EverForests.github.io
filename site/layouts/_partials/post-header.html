@@ -1,0 +1,22 @@
+<div id="post-info">
+  <h1 class="post-title">{{ .Title }}</h1>
+  <div id="post-meta">
+    <div class="meta-firstline">
+      <span class="post-meta-date">
+        <i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span>
+        <time class="post-meta-date-created" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" title="发表于 {{ .Date.Format "2006-01-02 15:04:05" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{- if ne .Date .Lastmod -}}
+          <span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span>
+          <time class="post-meta-date-updated" datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" title="更新于 {{ .Lastmod.Format "2006-01-02 15:04:05" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
+        {{- end -}}
+      </span>
+      {{- partial "post-category-links.html" . -}}
+    </div>
+    <div class="meta-secondline">
+      <span class="post-meta-separator">|</span>
+      <span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">{{ .WordCount }}</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>{{ .ReadingTime }}分钟</span></span>
+      <span class="post-meta-separator">|</span>
+      <span class="post-meta-pv-cv" data-flag-title="{{ .Title }}"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span>
+    </div>
+  </div>
+</div>

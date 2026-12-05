@@ -1,0 +1,25 @@
+{{- $page := .page -}}
+{{- $html := .html -}}
+{{- $title := $page.Title | htmlEscape -}}
+{{- range findRE `<title>[^<]*</title>` $html 1 -}}
+  {{- $html = replace $html . (printf `<title>%s | %s</title>` $title (site.Title | htmlEscape)) -}}
+{{- end -}}
+{{- range findRE `<meta property="og:title" content="[^"]*">` $html 1 -}}
+  {{- $html = replace $html . (printf `<meta property="og:title" content="%s">` $title) -}}
+{{- end -}}
+{{- range findRE `<h1 class="post-title">.*?</h1>` $html 1 -}}
+  {{- $html = replace $html . (printf `<h1 class="post-title">%s</h1>` $title) -}}
+{{- end -}}
+{{- range findRE `(?m)^  title: .+,$` $html 1 -}}
+  {{- $html = replace $html . (printf "  title: %s," ($page.Title | jsonify)) -}}
+{{- end -}}
+{{- with $page.Description -}}
+  {{- $description := . | htmlEscape -}}
+  {{- range findRE `<meta name="description" content="[^"]*">` $html 1 -}}
+    {{- $html = replace $html . (printf `<meta name="description" content="%s">` $description) -}}
+  {{- end -}}
+  {{- range findRE `<meta property="og:description" content="[^"]*">` $html 1 -}}
+    {{- $html = replace $html . (printf `<meta property="og:description" content="%s">` $description) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $html -}}

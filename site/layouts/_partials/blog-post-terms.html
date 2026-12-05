@@ -1,0 +1,17 @@
+{{- $kind := .kind -}}
+{{- $terms := slice -}}
+{{- $keys := slice -}}
+{{- with index .page.Params $kind -}}
+  {{- $names := . -}}
+  {{- if not (reflect.IsSlice $names) -}}{{- $names = slice $names -}}{{- end -}}
+  {{- range $names -}}
+    {{- with strings.TrimSpace . -}}
+      {{- $term := partial "blog-term.html" (dict "kind" $kind "name" .) -}}
+      {{- if not (in $keys $term.key) -}}
+        {{- $terms = $terms | append $term -}}
+        {{- $keys = $keys | append $term.key -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $terms -}}

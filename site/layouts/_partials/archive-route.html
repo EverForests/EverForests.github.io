@@ -1,0 +1,5 @@
+{{- if eq .number 1 -}}
+  {{- .base -}}
+{{- else -}}
+  {{- printf "%spage/%d/" .base .number -}}
+{{- end -}}

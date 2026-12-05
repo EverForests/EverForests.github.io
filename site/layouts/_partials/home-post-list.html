@@ -1,0 +1,7 @@
+{{- $paginator := . -}}
+{{- range $paginator.Pages }}
+  {{- partial "home-post-card.html" . -}}
+{{- end }}
+{{- if gt $paginator.TotalPages 1 -}}
+  {{- partial "home-pagination.html" $paginator -}}
+{{- end -}}

@@ -1,0 +1,8 @@
+<div class="aside-list">
+  {{- range first 5 . -}}
+    <div class="aside-list-item no-cover"><div class="content">
+      <a class="title" href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a>
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" title="发表于 {{ .Date.Format "2006-01-02 15:04:05" }}">{{ .Date.Format "2006-01-02" }}</time>
+    </div></div>
+  {{- end -}}
+</div>

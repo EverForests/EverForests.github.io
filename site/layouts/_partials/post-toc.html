@@ -1,0 +1,10 @@
+{{- $toc := string (.Fragments.ToHTML 2 6 true) -}}
+{{- if strings.Contains $toc "<li>" -}}
+  {{- $toc = replace $toc `<nav id="TableOfContents">` "" -}}
+  {{- $toc = replace $toc "</nav>" "" -}}
+  {{- $toc = replace $toc "<ol>" `<ol class="toc">` 1 -}}
+  {{- $toc = replace $toc "<ol>" `<ol class="toc-child">` -}}
+  {{- $toc = replace $toc "<li>" `<li class="toc-item">` -}}
+  {{- $toc = replace $toc `<a href=` `<a class="toc-link" href=` -}}
+  <div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content">{{ $toc | safeHTML }}</div></div>
+{{- end -}}

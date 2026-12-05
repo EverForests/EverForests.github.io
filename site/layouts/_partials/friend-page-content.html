@@ -1,0 +1,27 @@
+{{- .Content -}}
+{{- with .Params.friendgroups -}}
+  <div class="flink">
+    {{- range . }}
+      {{- $anchor := anchorize .title -}}
+      <h2 id="{{ $anchor }}"><a href="#{{ $anchor }}" class="headerlink" title="{{ .title }}"></a>{{ .title }}</h2>
+      {{- with .description }}<div class="flink-desc">{{ . }}</div>{{ end }}
+      <div class="flink-list">
+        {{- range .links }}
+          {{- $image := .image | default "/img/friend_404.gif" -}}
+          {{- if not (findRE `^(https?://|/[^/])` $image) -}}
+            {{- $image = "/img/friend_404.gif" -}}
+          {{- end -}}
+          <div class="flink-list-item">
+            <a href="{{ .url }}" title="{{ .name }}" target="_blank" rel="noopener noreferrer">
+              <div class="flink-item-icon">
+                <img class="no-lightbox" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="{{ $image }}" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="{{ .name }}">
+              </div>
+              <div class="flink-item-name">{{ .name }}</div>
+              <div class="flink-item-desc" title="{{ .description }}">{{ .description }}</div>
+            </a>
+          </div>
+        {{- end }}
+      </div>
+    {{- end }}
+  </div>
+{{- end -}}

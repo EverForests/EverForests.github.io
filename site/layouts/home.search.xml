@@ -1,0 +1,29 @@
+{{- printf `<?xml version="1.0" encoding="utf-8"?>` }}
+<search>
+  {{- range partial "blog-posts.html" . }}
+  <entry>
+    {{- /* Butterfly inserts titles into HTML and reads XML entities once. */}}
+    <title>{{ .Title | htmlEscape | transform.XMLEscape }}</title>
+    <url>{{ .RelPermalink | transform.XMLEscape }}</url>
+    <content>{{ .Content | transform.XMLEscape }}</content>
+    {{- with .Params.categories }}
+      {{- $terms := . }}
+      {{- if not (reflect.IsSlice .) }}{{ $terms = slice . }}{{ end }}
+    <categories>
+      {{- range $terms }}
+      <category>{{ . | transform.XMLEscape }}</category>
+      {{- end }}
+    </categories>
+    {{- end }}
+    {{- with .Params.tags }}
+      {{- $terms := . }}
+      {{- if not (reflect.IsSlice .) }}{{ $terms = slice . }}{{ end }}
+    <tags>
+      {{- range $terms }}
+      <tag>{{ . | transform.XMLEscape }}</tag>
+      {{- end }}
+    </tags>
+    {{- end }}
+  </entry>
+  {{- end }}
+</search>

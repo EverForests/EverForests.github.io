@@ -1,0 +1,11 @@
+{{- $page := . -}}
+{{- $kinds := slice
+  (dict "name" "categories" "label" "分类" "containerID" "category" "shell" "category-term-shell.html")
+  (dict "name" "tags" "label" "标签" "containerID" "tag" "shell" "tag-term-shell.html")
+-}}
+{{- range $kinds -}}
+  {{- $kind := . -}}
+  {{- range partial "blog-taxonomy.html" (dict "page" $page "kind" $kind.name) -}}
+    {{- partial "taxonomy-term-publish.html" (dict "page" $page "kind" $kind "term" .) -}}
+  {{- end -}}
+{{- end -}}

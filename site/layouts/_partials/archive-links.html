@@ -1,0 +1,7 @@
+{{- $posts := partial "blog-posts.html" . -}}
+<ul class="card-archive-list">
+  {{- range first 8 (partial "archive-groups.html" (dict "posts" $posts "layout" "2006/01")) }}
+    {{- $path := printf "archives/%s/" .key | relURL }}
+    <li class="card-archive-list-item"><a class="card-archive-list-link" href="{{ $path }}"><span class="card-archive-list-date">{{ partial "archive-month-title.html" .key }}</span><span class="card-archive-list-count">{{ len .posts }}</span></a></li>
+  {{- end }}
+</ul>

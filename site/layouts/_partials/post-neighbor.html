@@ -1,0 +1,4 @@
+<div class="{{ .side }}-post pull-{{ .align }}"><a href="{{ .post.RelPermalink }}" title="{{ .post.Title }}">
+  <img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="{{ .post.Params.cover | default "/img/cover/default.png" }}" alt="{{ .post.Title }}" onerror="this.onerror=null;this.src='/img/404.jpg'">
+  <div class="pagination-info"><div class="label">{{ .label }}</div><div class="{{ .side }}_info">{{ .post.Title }}</div></div>
+</a></div>

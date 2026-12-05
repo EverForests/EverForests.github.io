@@ -1,0 +1,9 @@
+{{- $kind := .Params.legacytype -}}
+{{- $terms := partial "blog-taxonomy.html" (dict "page" . "kind" $kind) -}}
+{{- $content := "" -}}
+{{- if eq $kind "categories" -}}
+  {{- $content = partial "taxonomy-landing-category-links.html" $terms -}}
+{{- else -}}
+  {{- $content = partial "taxonomy-landing-tag-links.html" (dict "terms" $terms "surface" "landing") -}}
+{{- end -}}
+{{- partial "legacy-document.html" (dict "page" . "shell" .Params.legacyshell "url" .Permalink "content" $content) -}}

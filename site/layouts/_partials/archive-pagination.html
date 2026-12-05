@@ -1,0 +1,24 @@
+{{- $pager := . -}}
+<nav id="pagination"><div class="pagination">
+  {{- if gt $pager.number 1 }}
+    {{- $previous := partial "archive-route.html" (dict "base" $pager.route "number" (sub $pager.number 1)) }}
+    <a class="extend prev" rel="prev" href="{{ $previous | relURL }}"><i class="fas fa-chevron-left fa-fw"></i></a>
+  {{- end }}
+  {{- $previousNumber := 0 }}
+  {{- range $number := seq $pager.pageCount }}
+    {{- if or (eq $number 1) (eq $number $pager.pageCount) (and (ge $number (sub $pager.number 1)) (le $number (add $pager.number 1))) }}
+      {{- if gt (sub $number $previousNumber) 1 }}<span class="space">…</span>{{ end }}
+      {{- if eq $number $pager.number }}
+        <span class="page-number current">{{ $number }}</span>
+      {{- else }}
+        {{- $route := partial "archive-route.html" (dict "base" $pager.route "number" $number) }}
+        <a class="page-number" href="{{ $route | relURL }}">{{ $number }}</a>
+      {{- end }}
+      {{- $previousNumber = $number }}
+    {{- end }}
+  {{- end }}
+  {{- if lt $pager.number $pager.pageCount }}
+    {{- $next := partial "archive-route.html" (dict "base" $pager.route "number" (add $pager.number 1)) }}
+    <a class="extend next" rel="next" href="{{ $next | relURL }}"><i class="fas fa-chevron-right fa-fw"></i></a>
+  {{- end }}
+</div></nav>

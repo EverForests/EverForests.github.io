@@ -1,0 +1,10 @@
+{{- $layout := .layout -}}
+{{- $groups := collections.NewScratch -}}
+{{- $groups.Set "dates" dict -}}
+{{- range .posts -}}
+  {{- $key := (.Date | time.In "Asia/Shanghai").Format $layout -}}
+  {{- $group := index ($groups.Get "dates") $key | default dict -}}
+  {{- $posts := $group.posts | default slice | append . -}}
+  {{- $groups.SetInMap "dates" $key (dict "key" $key "posts" $posts) -}}
+{{- end -}}
+{{- return (sort ($groups.GetSortedMapValues "dates") "key" "desc") -}}

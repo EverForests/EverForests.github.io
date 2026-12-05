@@ -1,0 +1,16 @@
+<div id="{{ .containerID | default "archive" }}">
+  <div class="article-sort-title">{{ .listTitle | default (printf "文章总览 - %d" .postCount) }}</div>
+  <div class="article-sort">
+    {{- range partial "archive-groups.html" (dict "posts" .posts "layout" "2006") }}
+      <div class="article-sort-item year">{{ .key }}</div>
+      {{- range .posts }}
+        {{- $date := .Date | time.In "Asia/Shanghai" }}
+        <div class="article-sort-item no-article-cover"><div class="article-sort-item-info">
+          <div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="{{ (time.In "UTC" $date).Format "2006-01-02T15:04:05.000Z07:00" }}" title="发表于 {{ $date.Format "2006-01-02 15:04:05" }}">{{ $date.Format "2006-01-02" }}</time></div>
+          <a class="article-sort-item-title" href="{{ .RelPermalink }}" title="{{ .LinkTitle }}">{{ .LinkTitle }}</a>
+        </div></div>
+      {{- end }}
+    {{- end }}
+  </div>
+  {{- partial "archive-pagination.html" . }}
+</div>

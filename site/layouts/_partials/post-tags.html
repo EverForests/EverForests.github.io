@@ -1,0 +1,7 @@
+{{- with partial "blog-post-terms.html" (dict "page" . "kind" "tags") -}}
+  <div class="post-meta__tag-list">
+    {{- range . -}}
+      <a class="post-meta__tags" href="{{ .url }}">{{ .name }}</a>
+    {{- end -}}
+  </div>
+{{- end -}}

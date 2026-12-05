@@ -1,0 +1,44 @@
+{{- $post := . -}}
+{{- $showCover := ne (printf "%v" $post.Params.cover) "false" -}}
+{{- $cover := $post.Params.cover | default "/img/cover/default.png" -}}
+{{- $summary := strings.Truncate 500 " ..." ($post.Content | plainify | htmlUnescape) -}}
+<div class="recent-post-item">
+  {{- if $showCover }}
+  <div class="post_cover left">
+    <a href="{{ $post.RelPermalink }}" title="{{ $post.Title }}">
+      <img class="post-bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        data-lazy-src="{{ $cover }}" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="{{ $post.Title }}">
+    </a>
+  </div>
+  {{- end }}
+  <div class="recent-post-info{{ if not $showCover }} no-cover{{ end }}">
+    <a class="article-title" href="{{ $post.RelPermalink }}" title="{{ $post.Title }}">
+      {{- if or $post.Params.top (gt (int (default 0 $post.Params.sticky)) 0) -}}
+        <i class="fas fa-thumbtack sticky"></i>
+      {{- end -}}
+      {{- $post.Title -}}
+    </a>
+    <div class="article-meta-wrap">
+      {{- if not $post.Date.IsZero -}}
+        <span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="{{ $post.Date.UTC.Format "2006-01-02T15:04:05.000Z" }}" title="发表于 {{ $post.Date.Format "2006-01-02 15:04:05" }}">{{ $post.Date.Format "2006-01-02" }}</time></span>
+      {{- end -}}
+      {{- with partial "blog-post-terms.html" (dict "page" $post "kind" "categories") -}}
+        <span class="article-meta"><span class="article-meta-separator">|</span>
+          {{- range $index, $category := . -}}
+            {{- if gt $index 0 }}<i class="fas fa-angle-right article-meta-link"></i>{{ end -}}
+            <i class="fas fa-inbox"></i><a class="article-meta__categories" href="{{ $category.url }}">{{ $category.name }}</a>
+          {{- end -}}
+        </span>
+      {{- end -}}
+      {{- with partial "blog-post-terms.html" (dict "page" $post "kind" "tags") -}}
+        <span class="article-meta tags"><span class="article-meta-separator">|</span>
+          {{- range $index, $tag := . -}}
+            {{- if gt $index 0 }}<span class="article-meta-link">•</span>{{ end -}}
+            <i class="fas fa-tag"></i><a class="article-meta__tags" href="{{ $tag.url }}">{{ $tag.name }}</a>
+          {{- end -}}
+        </span>
+      {{- end -}}
+    </div>
+    <div class="content">{{ $summary }}</div>
+  </div>
+</div>

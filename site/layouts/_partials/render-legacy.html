@@ -1,0 +1,5 @@
+{{- $document := dict "page" . "shell" .Params.legacyshell "url" .Permalink -}}
+{{- if ne .Params.legacycontent "shell" -}}
+  {{- $document = merge $document (dict "content" .Content) -}}
+{{- end -}}
+{{- partial "legacy-document.html" $document -}}

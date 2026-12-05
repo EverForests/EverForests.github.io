@@ -1,0 +1,15 @@
+{{- $kind := .kind -}}
+{{- $groups := collections.NewScratch -}}
+{{- $groups.Set "terms" dict -}}
+{{- range (index hugo.Data "legacy-taxonomy-names" $kind) -}}
+  {{- $term := partial "blog-term.html" (dict "kind" $kind "name" .) -}}
+  {{- $groups.SetInMap "terms" $term.key (merge $term (dict "posts" slice)) -}}
+{{- end -}}
+{{- range $post := partial "blog-posts.html" .page -}}
+  {{- range $term := partial "blog-post-terms.html" (dict "kind" $kind "page" $post) -}}
+    {{- $group := index ($groups.Get "terms") $term.key | default $term -}}
+    {{- $posts := $group.posts | default slice | append $post -}}
+    {{- $groups.SetInMap "terms" $term.key (merge $group (dict "posts" $posts)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($groups.GetSortedMapValues "terms" | default slice) -}}

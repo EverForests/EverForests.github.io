@@ -1,0 +1,3 @@
+{{- range sort . "name" -}}
+  <li class="category-list-item"><a class="category-list-link" href="{{ .url }}">{{ .name }}</a><span class="category-list-count">{{ len .posts }}</span></li>
+{{- end -}}

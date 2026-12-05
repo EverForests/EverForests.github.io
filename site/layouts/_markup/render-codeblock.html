@@ -1,0 +1,19 @@
+{{- $code := replaceRE `\n+$` "" .Inner -}}
+{{- $language := .Type | lower | default "plain" -}}
+{{- $existing := "" -}}
+{{- with .Page.Params.legacyshell -}}
+  {{- with index hugo.Data.legacy . -}}
+    {{- $existing = index .codeBlocks (sha256 (printf "%s\n%s" $language $code)) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $existing -}}
+  {{- . | safeHTML -}}
+{{- else -}}
+  {{- $lines := split $code "\n" -}}
+  {{- $highlighted := transform.HighlightCodeBlock . (dict "lineNos" false "noClasses" true) -}}
+  <figure class="highlight {{ $language }}"><table><tr><td class="gutter"><pre>
+    {{- range $index, $_ := $lines -}}
+      {{- if $index }}<br>{{ end -}}<span class="line">{{ add $index 1 }}</span>
+    {{- end -}}
+  </pre></td><td class="code"><pre>{{ $highlighted.Inner }}</pre></td></tr></table></figure>
+{{- end -}}

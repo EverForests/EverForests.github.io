@@ -1,0 +1,44 @@
+{{- $style := index hugo.Data "legacy-taxonomy-style" -}}
+{{- $byName := dict -}}
+{{- range .terms -}}
+  {{- $byName = merge $byName (dict .name .) -}}
+{{- end -}}
+{{- $ordered := slice -}}
+{{- range $style.order -}}
+  {{- with index $byName . -}}
+    {{- $ordered = $ordered | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- range sort .terms "name" -}}
+  {{- if not (in $style.order .name) -}}
+    {{- $ordered = $ordered | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $minSize := 1.2 -}}
+{{- $maxSize := 2.1 -}}
+{{- if eq .surface "sidebar" -}}
+  {{- $minSize = 1.15 -}}
+  {{- $maxSize = 1.45 -}}
+  {{- $ordered = first 40 $ordered -}}
+{{- end -}}
+{{- $colors := index $style .surface -}}
+{{- $palette := slice "rgb(76, 90, 154)" "rgb(122, 86, 146)" "rgb(38, 112, 104)" "rgb(156, 88, 129)" "rgb(107, 119, 61)" -}}
+{{- $counts := slice -}}
+{{- range $ordered -}}
+  {{- $counts = $counts | append (len .posts) -}}
+{{- end -}}
+{{- $counts = sort (uniq $counts) -}}
+{{- $ranks := dict -}}
+{{- range $rank, $count := $counts -}}
+  {{- $ranks = merge $ranks (dict (string $count) $rank) -}}
+{{- end -}}
+{{- $lastRank := math.Max 1 (sub (len $counts) 1) -}}
+{{- range $index, $term := $ordered -}}
+  {{- $rank := index $ranks (string (len $term.posts)) -}}
+  {{- $ratio := div (float $rank) (float $lastRank) -}}
+  {{- $size := add $minSize (mul (sub $maxSize $minSize) $ratio) -}}
+  {{- $sizeText := printf "%.2f" $size | replaceRE `(?:\.0+|0+)$` "" -}}
+  {{- $color := index $colors $term.name | default (index $palette (mod $index (len $palette))) -}}
+  <a href="{{ $term.url }}" style="{{ printf "font-size: %sem; color: %s" $sizeText $color | safeCSS }}">{{ $term.name }}</a>
+{{- end -}}

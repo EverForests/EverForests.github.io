@@ -1,0 +1,39 @@
+baseURL = 'https://everforests.github.io/'
+title = '林知の小窝'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+timeZone = 'Asia/Shanghai'
+hasCJKLanguage = true
+
+# Archive and taxonomy term routes use the original Butterfly paths, including case.
+disableKinds = ['section', 'taxonomy', 'term', 'RSS', 'sitemap', '404']
+
+[markup.goldmark.renderer]
+  unsafe = true
+  hardWraps = true
+
+[markup.goldmark.extensions]
+  typographer = true
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+
+[markup.goldmark.extensions.passthrough.delimiters]
+  inline = [['$', '$'], ['\(', '\)']]
+  block = [['$$', '$$'], ['\[', '\]']]
+
+[permalinks.page]
+  posts = '/:year/:month/:day/:slugorcontentbasename/'
+
+[pagination]
+  pagerSize = 10
+  path = 'page'
+  disableAliases = true
+
+[outputFormats.Search]
+  mediaType = 'application/xml'
+  baseName = 'search'
+  isPlainText = true
+
+[outputs]
+  home = ['HTML', 'Search']

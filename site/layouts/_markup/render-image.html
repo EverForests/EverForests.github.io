@@ -1,0 +1,3 @@
+<img src="{{ .Destination }}" data-lazy-src="{{ .Destination }}" alt="{{ .PlainText }}" loading="lazy"
+  {{- with .Title }} title="{{ . }}"{{ end -}}>
+{{- /* The old Butterfly lightbox reads data-lazy-src when available. */ -}}

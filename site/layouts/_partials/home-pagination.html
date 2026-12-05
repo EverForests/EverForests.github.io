@@ -1,0 +1,23 @@
+{{- $paginator := . -}}
+{{- $current := $paginator.PageNumber -}}
+<nav id="pagination"><div class="pagination">
+  {{- with $paginator.Prev }}
+    <a class="extend prev" rel="prev" href="{{ .URL }}{{ if gt .PageNumber 1 }}#content-inner{{ end }}"><i class="fas fa-chevron-left fa-fw"></i></a>
+  {{- end }}
+  {{- $lastShown := 0 -}}
+  {{- range $paginator.Pagers }}
+    {{- $number := .PageNumber -}}
+    {{- if or (eq $number 1) (eq $number $paginator.TotalPages) (and (ge $number (sub $current 1)) (le $number (add $current 1))) -}}
+      {{- if gt (sub $number $lastShown) 1 }}<span class="space">&hellip;</span>{{ end }}
+      {{- if eq $number $current }}
+        <span class="page-number current">{{ $number }}</span>
+      {{- else }}
+        <a class="page-number" href="{{ .URL }}{{ if gt $number 1 }}#content-inner{{ end }}">{{ $number }}</a>
+      {{- end }}
+      {{- $lastShown = $number -}}
+    {{- end -}}
+  {{- end }}
+  {{- with $paginator.Next }}
+    <a class="extend next" rel="next" href="{{ .URL }}#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a>
+  {{- end }}
+</div></nav>

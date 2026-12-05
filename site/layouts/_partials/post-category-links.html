@@ -1,0 +1,8 @@
+{{- with partial "blog-post-terms.html" (dict "page" . "kind" "categories") -}}
+  <span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i>
+    {{- range $index, $category := . -}}
+      {{- if $index -}}<i class="fas fa-angle-right article-meta-link"></i>{{- end -}}
+      <a class="post-meta-categories" href="{{ $category.url }}">{{ $category.name }}</a>
+    {{- end -}}
+  </span>
+{{- end -}}

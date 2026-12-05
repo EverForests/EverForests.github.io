@@ -1,0 +1,28 @@
+{{- $page := .page -}}
+{{- $posts := partial "blog-posts.html" $page -}}
+{{- $html := .html -}}
+{{- $count := printf `<div class="headline">文章</div><div class="length-num">%d</div>` (len $posts) -}}
+{{- $html = replaceRE `<div class="headline">文章</div><div class="length-num">[0-9]+</div>` $count $html -}}
+{{- $recentPattern := `(?s)(<div class="card-widget card-recent-post"><div class="item-headline">.*?</div>)(<div class="aside-list">(?:<div class="aside-list-item[^>]*>.*?</time></div></div>)*</div>)` -}}
+{{- range findRESubmatch $recentPattern $html 1 -}}
+  {{- $html = replace $html (index . 2) (partial "legacy-recent-posts.html" $posts) -}}
+{{- end -}}
+{{- $webInfoCount := printf `<div class="item-name">文章数目 :</div><div class="item-count">%d</div>` (len $posts) -}}
+{{- $html = replaceRE `<div class="item-name">文章数目 :</div><div class="item-count">[0-9]+</div>` $webInfoCount $html -}}
+{{- range findRE `(?s)<ul class="card-archive-list">.*?</ul>` $html 1 -}}
+  {{- $html = replace $html . (partial "archive-links.html" $page) -}}
+{{- end -}}
+{{- $categories := partialCached "blog-taxonomy.html" (dict "page" $page "kind" "categories") "categories" -}}
+{{- $tags := partialCached "blog-taxonomy.html" (dict "page" $page "kind" "tags") "tags" -}}
+{{- $categoryCount := printf `<div class="headline">分类</div><div class="length-num">%d</div>` (len $categories) -}}
+{{- $tagCount := printf `<div class="headline">标签</div><div class="length-num">%d</div>` (len $tags) -}}
+{{- $html = replaceRE `<div class="headline">分类</div><div class="length-num">[0-9]+</div>` $categoryCount $html -}}
+{{- $html = replaceRE `<div class="headline">标签</div><div class="length-num">[0-9]+</div>` $tagCount $html -}}
+{{- range findRE `(?s)<ul class="card-category-list" id="aside-cat-list">.*?</ul>` $html 1 -}}
+  {{- $html = replace $html . (partial "taxonomy-sidebar-category-links.html" $categories) -}}
+{{- end -}}
+{{- range findRESubmatch `(?s)<div class="card-tag-cloud">(.*?)</div>` $html 1 -}}
+  {{- $links := partial "taxonomy-landing-tag-links.html" (dict "terms" $tags "surface" "sidebar") -}}
+  {{- $html = replace $html (index . 0) (printf `<div class="card-tag-cloud">%s</div>` $links) -}}
+{{- end -}}
+{{- return $html -}}

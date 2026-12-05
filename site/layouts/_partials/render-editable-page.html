@@ -1,0 +1,8 @@
+{{- $shell := partial "legacy-document.html" (dict "page" . "shell" .Params.legacyshell "url" .Permalink) | string -}}
+{{- $shell = replace $shell "__EDITABLE_PAGE_TITLE__" (.Title | htmlEscape) -}}
+{{- $shell = replace $shell "__EDITABLE_PAGE_JSON_TITLE__" (.Title | jsonify) -}}
+{{- $content := .Content -}}
+{{- if eq .Params.legacytype "link" -}}
+  {{- $content = partial "friend-page-content.html" . -}}
+{{- end -}}
+{{- replace $shell "<!--PREVIEW-CONTENT-->" $content | safeHTML -}}

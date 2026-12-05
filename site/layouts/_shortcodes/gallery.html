@@ -1,0 +1,36 @@
+{{- $images := slice -}}
+{{- range .Page.Params.galleryimages -}}
+  {{- $src := .src -}}
+  {{- $local := printf "/preview-media/gallery/%s" (path.Base $src) -}}
+  {{- if fileExists (printf "static%s" $local) -}}
+    {{- $src = $local -}}
+  {{- end -}}
+  {{- $images = $images | append (dict "url" $src "alt" .alt) -}}
+{{- end -}}
+<div class="gallery-container" data-type="data" data-button="">
+  <div class="gallery-data">{{ $images | jsonify }}</div>
+  <div class="gallery-items"></div>
+</div>
+<div class="preview-gallery-fallback">
+  {{- range $images }}
+    <a href="{{ .url }}"><img class="no-lightbox" src="{{ .url }}" alt="{{ .alt }}" loading="lazy"></a>
+  {{- end }}
+</div>
+<style>
+  .preview-gallery-fallback {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 5px;
+  }
+  #article-container .preview-gallery-fallback img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .gallery-container:has(.gallery-items img) + .preview-gallery-fallback {
+    display: none;
+  }
+</style>

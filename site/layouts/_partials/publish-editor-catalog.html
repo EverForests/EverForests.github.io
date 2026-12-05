@@ -1,0 +1,18 @@
+{{- $articles := slice -}}
+{{- range partial "blog-posts.html" . -}}
+  {{- $post := . -}}
+  {{- with .File -}}
+    {{- $articles = $articles | append (dict "path" (printf "content/%s" (replace .Path "\\" "/")) "title" $post.Title "url" $post.RelPermalink "date" ($post.Date.Format "2006-01-02")) -}}
+  {{- end -}}
+{{- end -}}
+{{- (resources.FromString "admin/catalog.json" (jsonify $articles)).Publish -}}
+{{- if hugo.IsDevelopment -}}
+  {{- $documents := dict -}}
+  {{- range $articles -}}
+    {{- $documents = merge $documents (dict .path (os.ReadFile .path)) -}}
+  {{- end -}}
+  {{- range slice "content/link/index.md" "content/about/index.md" -}}
+    {{- $documents = merge $documents (dict . (os.ReadFile .)) -}}
+  {{- end -}}
+  {{- (resources.FromString "admin/local-documents.json" (jsonify $documents)).Publish -}}
+{{- end -}}

@@ -1,0 +1,17 @@
+{{- $kind := .kind -}}
+{{- $name := strings.TrimSpace .name -}}
+{{- $key := lower $name -}}
+{{- $legacyName := index (index hugo.Data "legacy-taxonomy-names" $kind) $key -}}
+{{- $slug := $legacyName -}}
+{{- if $legacyName -}}
+  {{- $name = $legacyName -}}
+{{- else -}}
+  {{- $slug = replaceRE `[^\p{L}\p{N}-]+` "-" $key -}}
+  {{- $slug = replaceRE `^-+|-+$` "" $slug -}}
+  {{- if ne $slug $key -}}
+    {{- $slug = printf "%s~%s" ($slug | default "term") (substr (sha256 $key) 0 10) -}}
+  {{- end -}}
+{{- end -}}
+{{- $route := printf "%s/%s/" $kind $slug -}}
+{{- $url := printf "/%s/%s/" $kind (urls.PathEscape $slug) -}}
+{{- return (dict "key" $key "name" $name "route" $route "url" $url) -}}

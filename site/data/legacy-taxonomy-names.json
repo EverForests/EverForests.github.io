@@ -1,0 +1,19 @@
+{
+  "categories": {
+    "acking": "acking",
+    "init": "init",
+    "指南": "指南"
+  },
+  "tags": {
+    "search": "Search",
+    "hexo": "hexo",
+    "init": "init",
+    "test": "test",
+    "动态规划": "动态规划",
+    "基础算法": "基础算法",
+    "指南": "指南",
+    "数据结构": "数据结构",
+    "特殊dp问题": "特殊DP问题",
+    "美化": "美化"
+  }
+}

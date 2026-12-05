@@ -1,0 +1,19 @@
+{{- $posts := partial "blog-posts.html" . -}}
+{{- $shell := (resources.Get "legacy/archive-shell.html").Content | string -}}
+{{- $shell = replace $shell "<!--ARCHIVE-LINKS-->" (string (partial "archive-links.html" .)) -}}
+{{- $shell = partial "legacy-site-brand.html" $shell -}}
+{{- $shell = partial "legacy-sidebar.html" (dict "page" . "html" $shell) -}}
+{{- $shell = replace $shell "<!--ARCHIVE_GENERATOR-->" (string hugo.Generator) -}}
+
+{{- partial "archive-publish-group.html" (dict "shell" $shell "route" "archives/" "title" "时间轴" "posts" $posts) -}}
+
+{{- range partial "archive-groups.html" (dict "posts" $posts "layout" "2006") -}}
+  {{- $route := printf "archives/%s/" .key -}}
+  {{- partial "archive-publish-group.html" (dict "shell" $shell "route" $route "title" .key "posts" .posts) -}}
+{{- end -}}
+
+{{- range partial "archive-groups.html" (dict "posts" $posts "layout" "2006/01") -}}
+  {{- $route := printf "archives/%s/" .key -}}
+  {{- $title := partial "archive-month-title.html" .key -}}
+  {{- partial "archive-publish-group.html" (dict "shell" $shell "route" $route "title" $title "posts" .posts) -}}
+{{- end -}}
