@@ -19,18 +19,16 @@
 
 旧文章头部的 `url` 保留原站路径。新文章默认使用 `/年/月/日/slug/`，其中 `slug` 默认取自文件名，也可以在文章头部显式指定。相册信息在 `content/gallery/` 和 `content/photo/`，照片保存在 `static/preview-media/gallery/`。旧分类和标签地址保留原来的大小写和中文路径，例如 `/tags/Search/`。
 
-## 浏览器编辑
+## 本地编辑器
 
-本地预览打开 [内容编辑](http://127.0.0.1:1313/admin/)。可以打开现有文章或新建 Markdown，左侧编辑，右侧实时预览。图片可以选择上传，也可以从剪贴板粘贴。预览文档、修改和待上传图片保存在当前浏览器。
+在访达双击 `编辑博客.command`，或在目录内运行 `./编辑博客.command`。默认在 `http://127.0.0.1:1320/` 打开。可以编辑和新建 Markdown 文章、查看实时预览、选择或粘贴图片，也可以在左侧切换友链和关于页。草稿保存在本机浏览器，发布前可以继续修改。
 
-在编辑器左侧切换「友链」和「关于」。关于页直接编辑 Markdown 正文。友链使用 Markdown 文件头部的 `friendGroups`，每个分组下的 `links` 包含 `name`、`url`、`image` 和 `description`。
+点击「一键发布」会在本机创建 Git 提交，通过现有 SSH 登录推送到 `EverForests/EverForests.github.io` 的 `main` 分支。文章和引用的图片一起提交，GitHub Actions 根据 `site/` 构建并部署到 [原博客地址](https://everforests.github.io/)。编辑器会显示推送和上线进度。
 
-线上打开 `/admin/` 后，点击「连接 GitHub」，使用只授予 `EverForests/EverForests.github.io` 的细粒度令牌，并将该仓库的 Contents 权限设为读写。令牌仅保留在本次页面会话的内存里。点击「发布到博客」后，Markdown 和正文引用的本地图片会合在同一个提交，冲突时保留本地草稿供核对。
+友链使用 Markdown 头部的 `friendGroups`，每个分组的 `links` 包含 `name`、`url`、`image` 和 `description`。关于页直接编辑 Markdown 正文。
 
-## 发布到原站
+本地编辑器启动后只监听 `127.0.0.1`，默认端口可用环境变量 `EVERFOREST_EDITOR_PORT` 覆盖。正在运行的终端按 `Control-C` 可退出。
 
-在线编辑使用原仓库 `EverForests/EverForests.github.io` 的 `main` 分支。Hugo 源码放在仓库的 `site/` 目录，仓库根目录的 `.github/workflows/pages.yml` 会构建并部署到 `https://everforests.github.io/`。仓库 Pages 设置的发布来源应为 GitHub Actions。每次在线编辑提交后可从编辑器查看构建进度。
+## 构建检查
 
-手动检查生产构建时可以运行 `./.tools/hugo build --cleanDestinationDir`。生成结果保存在 `public/`。
-
-macOS Apple Silicon 可使用项目内的 `./.tools/hugo`。其他平台使用对应平台的 Hugo 0.171。
+运行 `./.tools/hugo build --cleanDestinationDir` 可以检查本地生产构建，生成结果在 `public/`。macOS Apple Silicon 可使用项目内的 `./.tools/hugo`，其他平台使用对应平台的 Hugo 0.171。

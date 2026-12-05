@@ -3,7 +3,6 @@
 {{- if eq $paginator.PageNumber 1 -}}
   {{- partial "publish-archives.html" . -}}
   {{- partial "publish-taxonomy.html" . -}}
-  {{- partial "publish-editor-catalog.html" . -}}
 {{- end -}}
 {{- $list := partial "home-post-list.html" $paginator -}}
 {{- partial "legacy-document.html" (dict "page" . "shell" "index.html" "url" ($paginator.URL | absURL) "content" $list) -}}
