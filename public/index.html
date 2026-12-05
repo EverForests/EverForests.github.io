@@ -182,9 +182,19 @@
     <a class="article-title" href="/2026/12/05/hugo-configuration-guide/" title="Hugo 配置指南">Hugo 配置指南</a>
     <div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-05T07:46:06.000Z" title="发表于 2026-12-05 15:46:06">2026-12-05</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%8C%87%E5%8D%97/">指南</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/hugo/">Hugo</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E6%8C%87%E5%8D%97/">指南</a></span></div>
     <div class="content">林知の小窝用 Hugo 构建。文章用 Markdown 写，Butterfly 的样式和脚本继续负责页面外观。发新文章时只要更新文章源文件，首页、归档、分类、标签和本地搜索都会在构建时更新。
-本地预览 项目使用 Hugo 0.171。macOS 上可以双击 预览.command，也可以在项目根目录运行以下命令。若 Hugo 已安装到 PATH，将命令中的 ./.tools/hugo 替换为 hugo。
-1 ./.tools/hugo server --disableFastRender 浏览器打开 http://127.0.0.1:1313/。文章放在 content/posts/，页面模板在 layouts/，图片等可以直接访问的资源在 static/。站点名称、时区和正式站点地址由 hugo.toml 定义，本地预览地址由 config/development/hugo.toml 覆盖。
-写一篇新文章 1 ./.tools/hugo new content posts/my-first-post.md 新文件的头部是文章信息，也叫 front matter。date 使用带时区的发 ...</div>
+本地预览 项目使用 Hugo 0.171。在项目根目录运行下面的命令启动预览。
+1 ./preview.sh 浏览器打开 http://127.0.0.1:1313/。文章放在 content/posts/，页面模板在 layouts/，图片等可以直接访问的资源在 static/。站点名称、时区和正式站点地址由 hugo.toml 定义，本地预览地址由 config/development/hugo.toml 覆盖。
+写一篇新文章 1 ./.tools/hugo new content posts/my-first-post.md 新文件的头部是文章信息，也叫 front matter。date 使用带时区的发布时间。categories 用来组织文章，tags 用来标注主题。文章准备好后，把 draft 设为 false 或删掉这个字段。
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10 --- ...</div>
   </div>
 </div>
 <div class="recent-post-item">
