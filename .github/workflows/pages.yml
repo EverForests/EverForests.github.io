@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'public/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -27,7 +28,7 @@ jobs:
       HUGO_VERSION: '0.171.0'
       HUGO_SHA256: '1529ee0f88812ade2f8b3dbea82f5947e39af2e95e1d68b2c184deb066180150'
     steps:
-      - name: Check out Hugo sources
+      - name: Check out the release commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -37,7 +38,28 @@ jobs:
         with:
           enablement: false
 
+      - name: Select the release input
+        id: release
+        shell: bash
+        run: |
+          if [[ "$(git log -1 --format='%(trailers:key=EverForest-Artifact,valueonly)' "$GITHUB_SHA")" == 'prebuilt' ]]; then
+            printf 'prebuilt=true\n' >> "$GITHUB_OUTPUT"
+          else
+            printf 'prebuilt=false\n' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare locally built site
+        if: steps.release.outputs.prebuilt == 'true'
+        shell: bash
+        run: |
+          test -d public
+          test -z "$(find public -type l -print -quit)"
+          destination="$RUNNER_TEMP/everforest-site"
+          mkdir -p "$destination"
+          cp -a public/. "$destination/"
+
       - name: Install Hugo
+        if: steps.release.outputs.prebuilt != 'true'
         shell: bash
         run: |
           archive="$RUNNER_TEMP/hugo.tar.gz"
@@ -50,12 +72,19 @@ jobs:
           printf '%s\n' "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
 
       - name: Build Hugo site
+        if: steps.release.outputs.prebuilt != 'true'
         shell: bash
         run: |
           destination="$RUNNER_TEMP/everforest-site"
           hugo build --source site --environment production \
             --destination "$destination" --cacheDir "$RUNNER_TEMP/hugo-cache" \
             --noBuildLock --printPathWarnings --panicOnWarning
+
+      - name: Validate and stamp the Pages artifact
+        shell: bash
+        run: |
+          destination="$RUNNER_TEMP/everforest-site"
+          test -s "$destination/index.html"
           test -f "$destination/.nojekyll"
           test ! -e "$destination/admin"
           mkdir -p "$destination/.well-known"
