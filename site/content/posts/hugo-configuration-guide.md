@@ -1,6 +1,7 @@
 ---
 title: Hugo 配置指南
 date: 2026-12-05T15:46:06+08:00
+lastmod: 2026-12-05T16:41:30+08:00
 slug: hugo-configuration-guide
 description: 记录林知の小窝的 Hugo 配置、发文方式、旧链接保留与 GitHub Pages 发布流程。
 categories:
@@ -53,10 +54,14 @@ draft: false
 
 ## 构建和发布
 
+双击 `编辑博客.command` 打开本地编辑器，可以写 Markdown、预览排版、插入图片，也可以编辑友链和关于页。
+
+点「一键发布」，本机会将文章与引用的图片放进同一个 Git 提交，通过 SSH 推送到 `EverForests/EverForests.github.io` 的 `main` 分支。GitHub Actions 随后构建 Hugo 并部署到 [博客原网址](https://everforests.github.io/)。当编辑器显示「已上线」，就可以在原文章地址看到更新。
+
+想在本机单独检查生产构建，可以运行下面的命令。输出在 `public/` 目录。
+
 ```sh
 ./.tools/hugo build --cleanDestinationDir
 ```
-
-构建输出在 `public/`，正式地址是 `https://everforests.github.io/`。沿用原站的 GitHub Pages 分支发布方式时，发布 `public/` 内的文件到 `EverForests/EverForests.github.io` 仓库的 `main` 分支根目录，并保留 `.nojekyll`。发布后可直接验证首页、文章旧链接和站内搜索。
 
 [Hugo 使用文档](https://gohugo.io/getting-started/usage/) · [Hugo 固定链接文档](https://gohugo.io/configuration/permalinks/)
